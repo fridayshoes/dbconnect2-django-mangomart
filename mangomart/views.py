@@ -26,3 +26,13 @@ def add_mango_inventory(request):
         return Response(serrializer.data, status=201)
     
     return Response(serrializer.errors, status=400)
+
+
+@api_view(['DELETE'])
+def delete_mango_inventory(request, id):
+    try:
+        mango = MangoInventory.objects.get(mango_id=id)
+        mango.delete()
+        return Response({'message': 'Mango inventory deleted successfully'}, status=204)
+    except MangoInventory.DoesNotExist:
+        return Response({'error': 'Mango inventory not found'}, status=404)

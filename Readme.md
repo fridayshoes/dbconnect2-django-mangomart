@@ -76,64 +76,32 @@ Select GET, http://127.0.0.1:8000/mangomart/mangoinventory/ press send, should s
 
 ### Delete a record
 
-Select GET, http://127.0.0.1:8000/api/departments press send, should see the populated table
+Select DELETE, http://127.0.0.1:8000/mangomart/mangoinventory/delete/1/ press send, should see this message
 
 ```
 {
-"dept_name": "IT",
-"location": "Mumbai",
-"head_of_department": "Amit"
+    "message": "Mango inventory deleted successfully"
 }
 
 ```
 
-Select POST, Body, Raw, JSON press send, should see the following empty table
+Select GET, http://127.0.0.1:8000/mangomart/mangoinventory/ press send, should see the populated table
 
 ```
-{
-"dept_name": "Finance",
-"location": "London",
-"head_of_department": "David"
-}
-
-```
-
-Select GET, http://127.0.0.1:8000/api/departments press send, should see the populated table
-
-```
-{
-"dept_id": 1,
-"dept_name": "IT",
-"location": "Mumbai",
-"head_of_department": "Amit"
-}
-{
-"dept_id": 2,
-"dept_name": "Finance",
-"location": "London",
-"head_of_department": "David"
-}
-```
-
-Open new pPostman tab, Select DELETE, http://127.0.0.1:8000/api/departments/1/ press send, should see the populated table
-
-```
-{
-"message": "Department deleted successfully"
-}
-
-```
-
-Select GET, http://127.0.0.1:8000/api/departments press send, should see the populated table
-
-```
-
-{
-"dept_id": 2",
-"dept_name": "Finance",
-"location": "London",
-"head_of_department": "David"
-}
+[
+    {
+        "mango_id": 2,
+        "mango_name": "Red‑green",
+        "origin": "USA (Florida)",
+        "variety": "Haden"
+    },
+    {
+        "mango_id": 3,
+        "mango_name": "Golden‑yellow",
+        "origin": "Thailand",
+        "variety": "Nam Dok Mai"
+    }
+]
 
 ```
 
