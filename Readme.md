@@ -25,7 +25,7 @@ Select GET, press send, should see the following empty table
 ## Add a record
 
 Open a new Postman tab, http://127.0.0.1:8000/mangomart/mangoinventory/add/
-Select POST, Body, Raw, JSON press send, should see the following empty table
+Select Body, Raw, JSON and input the following data:
 
 ```
 {
