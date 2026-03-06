@@ -6,7 +6,9 @@ pip install Django
 pip install black
 pip install djangorestframework
 
-## Set up models
+## Set up porject
+
+- python manage.py mangomart
 
 Set up a models.py that has the table structure for SQLite
 
