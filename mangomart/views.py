@@ -36,3 +36,19 @@ def delete_mango_inventory(request, id):
         return Response({'message': 'Mango inventory deleted successfully'}, status=204)
     except MangoInventory.DoesNotExist:
         return Response({'error': 'Mango inventory not found'}, status=404)
+
+
+@api_view(['PATCH'])
+def update_mango_inventory(request, id):
+    try:
+        mango = MangoInventory.objects.get(mango_id=id)
+    except MangoInventory.DoesNotExist:
+        return Response({'error': 'Mango inventory not found'}, status=404)
+
+    serializer = MangoInventorySerializer(mango, data=request.data, partial=True)
+    
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    
+    return Response(serializer.errors, status=400)

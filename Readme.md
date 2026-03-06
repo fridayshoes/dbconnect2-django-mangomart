@@ -89,45 +89,43 @@ Select GET, http://127.0.0.1:8000/mangomart/mangoinventory/ press send, should s
 
 ```
 [
-    {
-        "mango_id": 2,
-        "mango_name": "Red‑green",
-        "origin": "USA (Florida)",
-        "variety": "Haden"
-    },
-    {
-        "mango_id": 3,
-        "mango_name": "Golden‑yellow",
-        "origin": "Thailand",
-        "variety": "Nam Dok Mai"
-    }
+  {
+      "mango_id": 2,
+      "mango_name": "Red‑green",
+      "origin": "USA (Florida)",
+      "variety": "Haden"
+  },
+  {
+      "mango_id": 3,
+      "mango_name": "Golden‑yellow",
+      "origin": "Thailand",
+      "variety": "Nam Dok Mai"
+  }
 ]
 
 ```
 
-### Fetch a record
+### Patch (update) a record
 
-First add a new record
+Select PATCH, http://127.0.0.1:8000/mangomart/mangoinventory/update/3/
 
 ```
 
 {
-"dept_name": "Guru",
-"location": "London",
-"head_of_department": "Morat"
+  "mango_name": "Golden-yellow-brown"
 }
 
 ```
 
-Open a new Postman tab, Select GET, http://127.0.0.1:8000/api/getdepartment_id/3/ press send, should see the populated table
+Press send, record will update from "Golden-yellow" to "Golden-yellow-brown"
 
 ```
 
 {
-"dept_id": 3,
-"dept_name": "Guru",
-"location": "London",
-"head_of_department": "Morat"
+  "mango_id": 3,
+  "mango_name": "Golden‑yellow-brown",
+  "origin": "Thailand",
+  "variety": "Nam Dok Mai"
 }
 
 ```
