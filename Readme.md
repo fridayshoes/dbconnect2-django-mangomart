@@ -14,7 +14,7 @@ Set up a models.py that has the table structure for SQLite
 
 ## Postman operations
 
-Open Postman app, http://127.0.0.1:8000/api/departments
+Open Postman app, http://127.0.0.1:8000/mangomart/mangoinventory/
 Select GET, press send, should see the following empty table
 
 ```
