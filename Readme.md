@@ -24,25 +24,53 @@ Select GET, press send, should see the following empty table
 
 ## Add a record
 
-Open a new Postman tab, http://127.0.0.1:8000/api/departments/add
+Open a new Postman tab, http://127.0.0.1:8000/mangomart/mangoinventory/add/
 Select POST, Body, Raw, JSON press send, should see the following empty table
 
 ```
 {
-  "dept_name": "IT",
-  "location": "Mumbai",
-  "head_of_department": "Amit"
+  "mango_name": "Deep-yellow",
+  "origin": "India",
+  "variety": "Alphonso"
 }
-```
 
-Select GET, http://127.0.0.1:8000/api/departments press send, should see the populated table
-
-```
 {
-"dept_name": "IT",
-"location": "Mumbai",
-"head_of_department": "Amit"
+  "mango_name": "Red‑green",
+  "origin": "USA (Florida)",
+  "variety": "Haden"
 }
+
+{
+  "mango_name": "Golden‑yellow",
+  "origin": "Thailand",
+  "variety": "Nam Dok Mai"
+}
+
+```
+
+Select GET, http://127.0.0.1:8000/mangomart/mangoinventory/ press send, should see the populated table
+
+```
+[
+    {
+        "mango_id": 1,
+        "mango_name": "Deep-yellow",
+        "origin": "India",
+        "variety": "Alphonso"
+    },
+    {
+        "mango_id": 2,
+        "mango_name": "Red‑green",
+        "origin": "USA (Florida)",
+        "variety": "Haden"
+    },
+    {
+        "mango_id": 3,
+        "mango_name": "Golden‑yellow",
+        "origin": "Thailand",
+        "variety": "Nam Dok Mai"
+    }
+]
 
 ```
 

@@ -1,5 +1,7 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
+
+from mangomart.serializers import MangoInventorySerializer
 from .models import MangoInventory
 ## from .serializers import MangoInventorySerializer
 
@@ -12,4 +14,15 @@ def get_mango_inventory_list(request):
     # Return the serialized data as a JSON response
     return Response(list(mangoinventory))
 
-# Create your views here.
+
+
+@api_view(['POST'])
+def add_mango_inventory(request):
+    
+    serrializer = MangoInventorySerializer(data=request.data)
+
+    if serrializer.is_valid():
+        serrializer.save()
+        return Response(serrializer.data, status=201)
+    
+    return Response(serrializer.errors, status=400)
